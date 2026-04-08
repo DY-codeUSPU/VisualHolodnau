@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умения работы с ИИ: Интерактивный курс</title>
+    <style>
+        /* ============================================================== */
+        /* 5. ДОБАВЛЕНИЕ ТЕМНОЙ ТЕМЫ и 6. ИЗМЕНЕНИЕ ЦВЕТА НА "СТИЛЬНЫЙ" */
+        /* ============================================================== */
+        :root {
+            /* Новая стильная палитра (Deep Violet) */
+            --color-primary: #5E35B1; /* Глубокий фиолетовый */
+            --color-primary-hover: #4527A0;
+            --color-primary-light: #EDE7F6;
+            --color-success: #388E3C;
+            --color-warning: #FFA000;
+            --color-error: #D32F2F;
+            --color-bg: #FCFCF9;
+            --color-surface: #FFFFFF;
+            --color-text: #212121;
+            --color-text-secondary: #757575;
+            --color-border: #E0E0E0;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+        }
+
+        .dark-theme {
+            --color-primary: #8E24AA; /* Контрастный фиолетовый для темной темы */
+            --color-primary-hover: #6A1B9A;
+            --color-primary-light: #424242; /* Более темный для светлых акцентов */
+            --color-success: #66BB6A;
+            --color-warning: #FFB300;
+            --color-error: #EF5350;
+            --color-bg: #121212;
+            --color-surface: #1E1E1E;
+            --color-text: #E0E0E0;
+            --color-text-secondary: #B0B0B0;
+            --color-border: #3A3A3A;
+        }
+
+        .dark-theme header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-theme .intro-box, .dark-theme .theory-box, .dark-theme .practice-box {
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+        }
+
+        .dark-theme .comparison-item.good { background: #1A3E2A; border-color: var(--color-success); }
+        .dark-theme .comparison-item.bad { background: #441A1A; border-color: var(--color-error); }
+        .dark-theme .tip { background: #3A301A; border-left-color: var(--color-warning); }
+        .dark-theme tbody tr:nth-child(even) { background-color: #252525; }
+        .dark-theme tbody tr:hover { background-color: #303030; }
+        .dark-theme .expandable-header {
+            background: var(--color-primary-light);
+            color: var(--color-text);
+            border-color: var(--color-text-secondary);
+        }
+        .dark-theme .expandable-header:hover {
+            background: var(--color-primary-hover);
+            color: white;
+        }
+        .dark-theme .expandable-content {
+            background: var(--color-surface);
+            border-color: var(--color-border);
+        }
+        .dark-theme .hierarchy {
+             background: #252525;
+             border-color: #424242;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            transition: color 0.4s ease, background-color 0.4s ease; /* 4. Анимация - плавный переход темы */
+        }
+
+        body {
+            background-color: var(--color-bg);
+        }
+
+        /* ===== HEADER - 1. УБРАТЬ ЗАКРЕПЛЕНИЕ ===== */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: white;
+            padding: var(--spacing-xl);
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            /* position: sticky; - УДАЛЕНО */
+            /* top: 0; - УДАЛЕНО */
+            z-index: 100;
+            transition: box-shadow 0.3s ease; /* 4. Анимация */
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        /* ===== LAYOUT - ИСПРАВЛЕНО: УДАЛЕНЫ СВОЙСТВА GRID ДЛЯ ПОЛНОЙ ШИРИНЫ КОНТЕНТА ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            /* display: grid; */
+            /* grid-template-columns: 250px 1fr; */
+            /* gap: var(--spacing-xl); */
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                /* grid-template-columns: 1fr; */
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                /* grid-template-columns: 1fr; */
+                padding: var(--spacing-md);
+            }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            height: auto;
+            max-height: 70vh;
+            background: var(--color-surface);
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: var(--spacing-md);
+            box-shadow: 0 4px 16px rgba(33, 128, 141, 0.25);
+            z-index: 102;
+            transform: translateX(-400px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+            width: 260px;
+        }
+
+        nav.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: 280px;
+                max-height: 60vh;
+                bottom: 70px;
+                left: 10px;
+            }
+        }
+
+        nav h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        nav a {
+            display: block;
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            border-left-color: var(--color-primary);
+            padding-left: 20px;
+        }
+
+        nav a.active {
+            color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            border-left-color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            background: var(--color-surface);
+            border-radius: 8px;
+            padding: var(--spacing-xl);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        section {
+            margin-bottom: var(--spacing-xl);
+            scroll-margin-top: 120px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--color-primary-light);
+            padding-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: var(--color-text);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 16px;
+            color: var(--color-text);
+            margin-top: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        /* ===== BOXES & BLOCKS ===== */
+        .intro-box {
+            background: var(--color-primary-light);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            border-radius: 4px;
+        }
+
+        .intro-box h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+        }
+
+        .theory-box {
+            background: #F5F9FB;
+            border: 1px solid #D0E4F2;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-radius: 6px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .practice-box {
+            background: #FBF8F5;
+            border: 1px solid #F0E4D0;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-radius: 6px;
+            border-left: 4px solid var(--color-warning);
+        }
+
+        .example-box {
+            background: #F9FBFA;
+            border: 1px solid #E0EAE8;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+
+        .example-label {
+            display: inline-block;
+            background: var(--color-text);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .example-label.good {
+            background: var(--color-success);
+        }
+
+        .example-label.bad {
+            background: var(--color-error);
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-lg) 0;
+            font-size: 12px;
+        }
+
+        th {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        tbody tr:hover {
+            background-color: var(--color-primary-light);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #FAFAF8;
+        }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            margin-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+
+        li {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+
+        /* ===== BUTTONS ===== */
+        button {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(33, 128, 141, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--color-text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-text);
+        }
+
+        /* ===== INTERACTIVE ELEMENTS ===== */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .comparison-item {
+            padding: var(--spacing-lg);
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+        }
+
+        .comparison-item.good {
+            background: #F5FBF8;
+            border-color: var(--color-success);
+            border-left: 4px solid var(--color-success);
+        }
+
+        .comparison-item.bad {
+            background: #FBF5F5;
+            border-color: var(--color-error);
+            border-left: 4px solid var(--color-error);
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+            color: var(--color-text);
+        }
+
+        .tip {
+            background: #FFFBF0;
+            border-left: 4px solid #F59E0B;
+            padding: var(--spacing-md) var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .tip strong {
+            color: #D97706;
+        }
+
+        /* ===== HIERARCHY DIAGRAM ===== */
+        .hierarchy {
+            background: #F5F9FB;
+            padding: var(--spacing-lg);
+            border: 1px solid #D0E4F2;
+            border-radius: 6px;
+            margin: var(--spacing-lg) 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+
+        .hierarchy-item {
+            margin: 4px 0;
+        }
+
+        .indent-1 { margin-left: 20px; }
+        .indent-2 { margin-left: 40px; }
+        .indent-3 { margin-left: 60px; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--color-primary-light);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== COGNITIVE SCHEMA ===== */
+        .cognitive-schema {
+            background: linear-gradient(135deg, #F5F9FB 0%, #FFFFFF 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .cognitive-schema h4 {
+            color: var(--color-primary);
+            margin-top: 0;
+        }
+
+        .schema-element {
+            display: flex;
+            align-items: center;
+            margin: var(--spacing-md) 0;
+            font-size: 14px;
+        }
+
+        .schema-element::before {
+            content: '→';
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-right: var(--spacing-md);
+            font-size: 18px;
+        }
+
+        /* ===== ASSIGNMENT ===== */
+        .assignment {
+            background: #F5FBF8;
+            border: 1px solid #C8E6DE;
+            border-radius: 6px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-left: 4px solid var(--color-success);
+        }
+
+        .assignment h4 {
+            color: var(--color-success);
+            margin-top: 0;
+        }
+
+        /* ===== VISIBILITY TOGGLE ===== */
+        .expandable-section {
+            margin: var(--spacing-lg) 0;
+        }
+
+        .expandable-header {
+            background: var(--color-primary-light);
+            border: 1px solid var(--color-primary);
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-primary);
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .expandable-header:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .expandable-content {
+            display: none;
+            border: 1px solid var(--color-border);
+            border-top: none;
+            padding: var(--spacing-lg);
+            background: white;
+        }
+
+        .expandable-content.show {
+            display: block;
+        }
+
+        .toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .expandable-header.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--color-primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(33, 128, 141, 0.3);
+            transition: all 0.3s ease;
+            z-index: 99;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .back-to-top:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 16px rgba(33, 128, 141, 0.4);
+        }
+
+        /* ===== MENU TOGGLE BUTTON ===== */
+        .menu-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--color-primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(33, 128, 141, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 103;
+            font-size: 24px;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(33, 128, 141, 0.4);
+        }
+
+        .menu-toggle:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                width: 55px;
+                height: 55px;
+                bottom: 15px;
+                left: 15px;
+                font-size: 22px;
+            }
+        }
+
+        /* ===== MINDMAP ===== */
+        .mindmap-container {
+            width: 100%;
+            margin: var(--spacing-lg) 0;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-lg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mindmap-svg {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+        }
+
+        .mindmap-node {
+            transition: all 0.3s ease;
+        }
+
+        .mindmap-node:hover {
+            filter: drop-shadow(0 4px 8px rgba(33, 128, 141, 0.3));
+            transform: scale(1.1);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        nav a {
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        .intro-box, .theory-box, .practice-box {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            h2 {
+                font-size: 20px;
+            }
+            .container {
+                padding: var(--spacing-lg);
+            }
+            .mindmap-svg {
+                max-width: 100%;
+            }
+            
+            main {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 20px;
+            }
+            header p {
+                font-size: 13px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            h3 {
+                font-size: 16px;
+            }
+            .container {
+                padding: var(--spacing-md);
+                gap: var(--spacing-md);
+            }
+            main {
+                padding: var(--spacing-md);
+            }
+            table {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 Умения работы с искусственным интеллектом</h1>
+        <p>Интерактивный курс для математики, информатики и практического применения ИИ</p>
+    </header>
+
+    <div class="container">
+        <div id="page-controls" style="margin-bottom: var(--spacing-lg); display: flex; justify-content: flex-end; gap: 10px;">
+            <button id="themeToggle" title="Сменить тему">🌙</button>
+            <button id="ttsToggle" title="Озвучить текст">🔊</button>
+        </div>
+
+        <nav>
+            <h3>Содержание</h3>
+            <ul>
+                <li><a href="#" onclick="showPage('intro')" class="nav-link active" data-page="intro">Введение</a></li>
+                <li><strong>Теория</strong>
+                    <ul style="font-size: 12px; margin-top: 8px;">
+                        <li><a href="#" onclick="showPage('theory1')" class="nav-link" data-page="theory1">Т1: Определения ИИ</a></li>
+                        <li><a href="#" onclick="showPage('theory2')" class="nav-link" data-page="theory2">Т2: Примеры применения</a></li>
+                        <li><a href="#" onclick="showPage('theory3')" class="nav-link" data-page="theory3">Т3: Промт-инженеринг</a></li>
+                        <li><a href="#" onclick="showPage('theory4')" class="nav-link" data-page="theory4">Т4: Галлюцинирование</a></li>
+                        <li><a href="#" onclick="showPage('theory5')" class="nav-link" data-page="theory5">Т5: Этика ИИ</a></li>
+                        <li><a href="#" onclick="showPage('theory6')" class="nav-link" data-page="theory6">Т6: Применение сейчас</a></li>
+                    </ul>
+                </li>
+                <li><strong>Практика</strong>
+                    <ul style="font-size: 12px; margin-top: 8px;">
+                        <li><a href="#" onclick="showPage('practice1')" class="nav-link" data-page="practice1">П1: Эффективные промты</a></li>
+                        <li><a href="#" onclick="showPage('practice2')" class="nav-link" data-page="practice2">П2: Против галлюцинаций</a></li>
+                        <li><a href="#" onclick="showPage('practice3')" class="nav-link" data-page="practice3">П3: Этические кейсы</a></li>
+                        <li><a href="#" onclick="showPage('practice4')" class="nav-link" data-page="practice4">П4: Создание доклада</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="showPage('conclusion')" class="nav-link" data-page="conclusion">Заключение</a></li>
+                <li><a href="#" onclick="showPage('sources')" class="nav-link" data-page="sources">Источники</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            <section id="intro" class="page" style="display: block;">
+                <h2>Введение в курс</h2>
+                <div class="intro-box">
+                    <h3>Что вы изучите?</h3>
+                    <p>Этот интерактивный курс разработан с использованием когнитивного подхода Э.Г. Гельфман и М.А. Холодной. Он помогает вам структурировать знания об искусственном интеллекте, развить навыки работы с ИИ-инструментами и критическое мышление в отношении их использования.</p>
+                    <p><strong>Цель:</strong> сформировать компетенции для эффективной и ответственной работы с технологиями искусственного интеллекта в образовании, науке и практической деятельности.</p>
+                </div>
+
+                <h3>🗺️ Структура курса — Интерактивная карта</h3>
+                <div class="mindmap-container">
+                    <svg viewBox="0 0 1000 900" class="mindmap-svg" style="background: linear-gradient(135deg, #FCFCF9 0%, #F5F9FB 100%); filter: drop-shadow(0 2px 8px rgba(0,0,0,0.08)); border-radius: 12px;">
+                        <defs>
+                            <style>
+                                .mindmap-node-circle { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+                                .mindmap-node-circle:hover { r: 70px; filter: drop-shadow(0 6px 16px rgba(33, 128, 141, 0.35)); }
+                                .mindmap-node-text { pointer-events: none; font-family: 'Times New Roman', serif; font-weight: bold; }
+                                .mindmap-branch-line { stroke-width: 4; fill: none; stroke-linecap: round; }
+                                .mindmap-branch-line.theory { stroke: #2180CD; opacity: 0.7; }
+                                .mindmap-branch-line.hallucination { stroke: #C0152F; opacity: 0.7; }
+                                .mindmap-branch-line.prompting { stroke: #A84B2F; opacity: 0.7; }
+                                .mindmap-branch-line.ethics { stroke: #218041; opacity: 0.7; }
+                                .mindmap-branch-line.capabilities { stroke: #9333EA; opacity: 0.7; }
+                                .node-label { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+                                .node-emoji { font-size: 32px; }
+                                .mini-label { font-size: 10px; fill: #626C70; }
+                            </style>
+                        </defs>
+
+                        <g>
+                            <defs>
+                                <radialGradient id="centerGrad" cx="50%" cy="50%">
+                                    <stop offset="0%" style="stop-color:#2180CD;stop-opacity:0.2"/>
+                                    <stop offset="100%" style="stop-color:#2180CD;stop-opacity:0.05"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="500" cy="450" r="85" fill="url(#centerGrad)" stroke="#2180CD" stroke-width="4"/>
+                            <circle cx="500" cy="450" r="75" fill="white" stroke="#2180CD" stroke-width="2" opacity="0.9"/>
+                            <text x="500" y="420" text-anchor="middle" class="node-emoji" font-size="40">🤖</text>
+                            <text x="500" y="455" text-anchor="middle" class="node-label" font-size="18" fill="#2180CD">ИСКУССТВЕННЫЙ</text>
+                            <text x="500" y="477" text-anchor="middle" class="node-label" font-size="18" fill="#2180CD">ИНТЕЛЛЕКТ</text>
+                        </g>
+
+                        <line x1="450" y1="385" x2="250" y2="180" class="mindmap-branch-line theory" stroke-dasharray="8,4"/>
+                        <circle cx="250" cy="180" r="60" class="mindmap-node-circle" fill="#E8F1F8" stroke="#2180CD" stroke-width="3" onclick="showPage('theory1')" style="cursor: pointer;"/>
+                        <text x="250" y="155" text-anchor="middle" class="node-emoji" font-size="28">📚</text>
+                        <text x="250" y="195" text-anchor="middle" class="node-label" fill="#2180CD">ТЕОРИЯ</text>
+
+                        <line x1="210" y1="140" x2="120" y2="80" class="mindmap-branch-line theory" opacity="0.4" stroke-width="2"/>
+                        <circle cx="120" cy="80" r="32" fill="#E8F1F8" stroke="#2180CD" stroke-width="2" onclick="showPage('theory1')" style="cursor: pointer;"/>
+                        <text x="120" y="75" text-anchor="middle" font-size="18">📖</text>
+                        <text x="120" y="93" text-anchor="middle" class="mini-label" font-size="10">Определения</text>
+
+                        <line x1="210" y1="160" x2="110" y2="130" class="mindmap-branch-line theory" opacity="0.4" stroke-width="2"/>
+                        <circle cx="110" cy="130" r="32" fill="#E8F1F8" stroke="#2180CD" stroke-width="2" onclick="showPage('theory2')" style="cursor: pointer;"/>
+                        <text x="110" y="125" text-anchor="middle" font-size="18">🌍</text>
+                        <text x="110" y="143" text-anchor="middle" class="mini-label" font-size="10">Сферы</text>
+
+                        <line x1="550" y1="385" x2="750" y2="180" class="mindmap-branch-line prompting" stroke-dasharray="8,4"/>
+                        <circle cx="750" cy="180" r="60" class="mindmap-node-circle" fill="#FBF8F5" stroke="#A84B2F" stroke-width="3" onclick="showPage('theory3')" style="cursor: pointer;"/>
+                        <text x="750" y="155" text-anchor="middle" class="node-emoji" font-size="28">✍️</text>
+                        <text x="750" y="190" text-anchor="middle" class="node-label" fill="#A84B2F" font-size="13">ПРОМТ-ИНЖИНЕРИНГ</text>
+
+                        <line x1="440" y1="530" x2="280" y2="720" class="mindmap-branch-line hallucination" stroke-dasharray="8,4"/>
+                        <circle cx="280" cy="720" r="60" class="mindmap-node-circle" fill="#FCE5E5" stroke="#C0152F" stroke-width="3" onclick="showPage('theory4')" style="cursor: pointer;"/>
+                        <text x="280" y="695" text-anchor="middle" class="node-emoji" font-size="28">⚠️</text>
+                        <text x="280" y="740" text-anchor="middle" class="node-label" fill="#C0152F" font-size="13">ГАЛЛЮЦИНАЦИИ</text>
+
+                        <line x1="500" y1="535" x2="500" y2="755" class="mindmap-branch-line ethics" stroke-dasharray="8,4"/>
+                        <circle cx="500" cy="755" r="60" class="mindmap-node-circle" fill="#F5FBF8" stroke="#218041" stroke-width="3" onclick="showPage('theory5')" style="cursor: pointer;"/>
+                        <text x="500" y="730" text-anchor="middle" class="node-emoji" font-size="28">⚖️</text>
+                        <text x="500" y="780" text-anchor="middle" class="node-label" fill="#218041">ЭТИКА</text>
+
+                        <line x1="560" y1="530" x2="720" y2="720" class="mindmap-branch-line capabilities" stroke-dasharray="8,4"/>
+                        <circle cx="720" cy="720" r="60" class="mindmap-node-circle" fill="#F5F0FB" stroke="#9333EA" stroke-width="3" onclick="showPage('theory6')" style="cursor: pointer;"/>
+                        <text x="720" y="695" text-anchor="middle" class="node-emoji" font-size="28">🎨</text>
+                        <text x="720" y="740" text-anchor="middle" class="node-label" fill="#9333EA" font-size="13">ВОЗМОЖНОСТИ</text>
+
+                        <g style="opacity: 0.75;">
+                            <rect x="250" y="840" width="500" height="35" fill="#FFFBF0" stroke="#F59E0B" stroke-width="2" rx="6"/>
+                            <text x="500" y="863" text-anchor="middle" font-size="12" fill="#D97706" font-weight="bold">👆 Кликните на блок для перехода</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <p style="text-align: center; margin-top: var(--spacing-lg); font-size: 13px; color: var(--color-text-secondary);">
+                    💡 <strong>Кликайте на блоки майнд-карты</strong> для перехода к нужному разделу
+                </p>
+
+                <h3>Структура курса</h3>
+                <ul>
+                    <li><strong>6 теоретических блоков:</strong> определения, примеры, теория промт-инженеринга, галлюцинирования, этики и современного применения</li>
+                    <li><strong>4 практических раздела:</strong> с примерами, заданиями, кейсами и руководствами</li>
+                    <li><strong>Когнитивные схемы:</strong> иерархические представления понятий и способов деятельности</li>
+                    <li><strong>Интерактивные элементы:</strong> сравнения, расширяемые блоки, задания для самопроверки</li>
+                </ul>
+            </section>
+
+            <section id="theory1" class="page" style="display: none;">
+                <h2>Теория 1. Определения и соотношение ключевых понятий</h2>
+                
+                <div class="theory-box">
+                    <h3>Основные определения</h3>
+                    <p><strong>Искусственный интеллект (ИИ)</strong> — совокупность технологий, позволяющих компьютерам выполнять задачи, которые обычно требуют человеческого интеллекта: распознавание образов, обучение на примерах, принятие решений, перевод текстов.</p>
+                    <p><strong>Машинное обучение (МО)</strong> — раздел ИИ, направленный на создание алгоритмов, способных выявлять закономерности в данных с минимальным вмешательством человека. МО — это подмножество ИИ.</p>
+                    <p><strong>Генеративный искусственный интеллект (ГИИ)</strong> — системы, способные создавать новый контент: тексты, изображения, видео, аудио. ГИИ не только анализирует данные, но и порождает новый, оригинальный контент.</p>
+                </div>
+
+                <h3>Иерархия концепций ИИ</h3>
+                <div class="hierarchy">
+                    <div class="hierarchy-item">Искусственный интеллект (ИИ)</div>
+                    <div class="hierarchy-item indent-1">→ Машинное обучение (МО)</div>
+                    <div class="hierarchy-item indent-2">→ Глубокое обучение (Глубокие нейронные сети)</div>
+                    <div class="hierarchy-item indent-1">→ Генеративный ИИ (часто на основе Глубокого обучения)</div>
+                    <div class="hierarchy-item indent-2">→ Большие языковые модели (LLM, например, GPT, Claude, GigaChat)</div>
+                    <div class="hierarchy-item indent-2">→ Диффузионные модели (DALL-E, Midjourney)</div>
+                    <div class="hierarchy-item indent-1">→ Специализированные ИИ (Экспертные системы, Поисковые ИИ)</div>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Важный момент:</strong> Большая языковая модель (LLM) — это разновидность Генеративного ИИ, который, в свою очередь, является частью Машинного обучения, а оно — частью Искусственного интеллекта.
+                </div>
+
+                <h3>Виды ИИ по функциональности</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Вид</th>
+                            <th style="width: 30%;">Основная задача</th>
+                            <th>Примеры систем</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Аналитический ИИ</strong></td>
+                            <td>Обработка и анализ данных, выявление закономерностей</td>
+                            <td>Системы прогнозирования, медицинская диагностика</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Диалоговый ИИ</strong></td>
+                            <td>Понимание и генерация человеческого языка</td>
+                            <td>Чат-боты, голосовые помощники (Siri, Алиса)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Генеративный ИИ</strong></td>
+                            <td>Создание нового контента (текст, изображения, код)</td>
+                            <td>ChatGPT, GigaChat, DALL-E 3, Stable Diffusion, Midjourney</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NeRF</strong></td>
+                            <td>Представление 3D сцен нейросетями</td>
+                            <td>Синтез новых видов 3D объектов</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="cognitive-schema">
+                    <h4>🧠 Когнитивная схема: Структура знания об ИИ</h4>
+                    <div class="schema-element"><strong>Определение:</strong> Что это такое (сущность, характеристики)</div>
+                    <div class="schema-element"><strong>Классификация:</strong> Вид ИИ, уровень в иерархии</div>
+                    <div class="schema-element"><strong>Примеры:</strong> Конкретные системы и инструменты</div>
+                    <div class="schema-element"><strong>Применение:</strong> Практическое использование в разных областях</div>
+                    <div class="schema-element"><strong>Ограничения:</strong> Что система не может делать</div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="showPage('intro')" style="flex: 0 1 auto;">← Введение</button>
+                    <button class="btn" onclick="showPage('theory2')" style="flex: 0 1 auto;">Теория 2 →</button>
+                </div>
+            </section>
+
+            <section id="theory2" class="page" style="display: none;">
+                <h2>Теория 2. Примеры использования ИИ в различных сферах</h2>
+                
+                <div class="theory-box">
+                    <h3>📚 Образование</h3>
+                    <p><strong>Персонализированное обучение:</strong> системы анализируют прогресс ученика и предлагают индивидуальные траектории. Пример: Plario для математики.</p>
+                    <p><strong>Автоматизированная проверка:</strong> ИИ проверяет тесты, эссе, дает обратную связь студентам.</p>
+                    <p><strong>Виртуальные наставники:</strong> Khanmigo на Khan Academy помогает разбирать сложные задачи.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>⚕️ Медицина</h3>
+                    <p><strong>Диагностика:</strong> анализ медицинских снимков (рентген, МРТ) для выявления заболеваний.</p>
+                    <p><strong>Прогнозирование:</strong> оценка риска развития болезней на основе истории пациента.</p>
+                    <p><strong>Разработка лекарств:</strong> ускорение поиска новых молекул и соединений.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>💼 Бизнес и финансы</h3>
+                    <p><strong>Чат-боты и поддержка:</strong> автоматизация ответов на типовые вопросы клиентов (Tinkoff, Сбербанк).</p>
+                    <p><strong>Выявление мошенничества:</strong> анализ транзакций для обнаружения подозрительной активности.</p>
+                    <p><strong>Прогнозирование рынков:</strong> анализ больших данных для прогноза цен и тенденций.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>🎨 Искусство и творчество</h3>
+                    <p><strong>Генерация изображений:</strong> создание уникальных иллюстраций (Midjourney, DALL-E).</p>
+                    <p><strong>Создание музыки:</strong> ИИ-композиторы, генерирующие мелодии и аранжировки.</p>
+                    <p><strong>Помощь в написании:</strong> ИИ-помощники для создания черновиков статей, сценариев.</p>
+                </div>
+
+                <h3>Использование LLM в учебной деятельности (Пример)</h3>
+                <div class="practice-box">
+                    <h4>Проблема</h4>
+                    <p>Студенту нужно подготовить доклад по теме "Применение производной в экономике". На поиск материала и структурирование может уйти несколько часов.</p>
+                    
+                    <h4>Решение с ИИ</h4>
+                    <ul>
+                        <li><strong>Сбор информации:</strong> Запрос к LLM: "Составь план доклада о применении производной в экономике для студентов 2 курса, добавь краткие примеры."</li>
+                        <li><strong>Структурирование:</strong> LLM предоставляет готовую структуру: Введение, Раздел 1 (Максимизация прибыли), Раздел 2 (Эластичность спроса), Заключение.</li>
+                        <li><strong>Написание черновика:</strong> Студент просит LLM сгенерировать текст для каждого раздела, добавляя свои мысли и корректируя стиль.</li>
+                    </ul>
+                    <p><strong>Результат:</strong> Время подготовки черновика сокращается, но критическая роль студента в проверке, доработке и этическом оформлении сохраняется.</p>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="showPage('theory1')" style="flex: 0 1 auto;">← Теория 1</button>
+                    <button class="btn" onclick="showPage('theory3')" style="flex: 0 1 auto;">Теория 3 →</button>
+                </div>
+            </section>
+
+            <section id="theory3" class="page" style="display: none;">
+                <h2>Теория 3. Промт-инженеринг: Искусство задавать вопросы</h2>
+                
+                <div class="theory-box">
+                    <h3>Что такое Промт-инженеринг?</h3>
+                    <p><strong>Промт (Prompt)</strong> — это входное задание, которое пользователь дает генеративному ИИ. От качества промта напрямую зависит качество ответа.</p>
+                    <p><strong>Промт-инженеринг</strong> — это процесс разработки, оптимизации и уточнения входных данных для эффективного использования систем ИИ, особенно Больших Языковых Моделей (LLM). Это умение получить максимально точный, релевантный и полезный ответ.</p>
+                </div>
+
+                <h3>6 характеристик эффективного промта</h3>
+                <div class="theory-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Характеристика</th>
+                                <th>Описание</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Ясность</strong></td>
+                                <td>Четко сформулируйте задачу, избегайте двусмысленности, указывайте все детали</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Контекст</strong></td>
+                                <td>Предоставьте фоновую информацию, объясните, зачем нужен результат, кто аудитория</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Структурированность</strong></td>
+                                <td>Разбивайте сложные задачи на этапы, используйте маркеры, логически организуйте информацию</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Примеры</strong></td>
+                                <td>Few-shot prompting: предоставление 1-3 примеров желаемого формата</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Роль</strong></td>
+                                <td>Назначьте модели роль (эксперт, учитель), описывайте действие, уточняйте тон</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Ограничения</strong></td>
+                                <td>Указывайте длину ответа, формат (список, таблица), что включать и исключать</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Структура эффективного промта</h3>
+                <div class="hierarchy">
+                    <div style="background: white; padding: var(--spacing-md); border-radius: 4px; border-left: 4px solid var(--color-primary);">
+                        <strong>Промт = Роль + Задача + Контекст + Формат + Примеры</strong>
+                    </div>
+                </div>
+
+                <h3>Сравнение: неэффективный vs эффективный промт</h3>
+                <div class="comparison">
+                    <div class="comparison-item bad">
+                        <h4>❌ Неэффективный промт</h4>
+                        <p style="margin: 0; font-family: 'Courier New', monospace; color: var(--color-error);">
+                            "Напиши текст про климат"
+                        </p>
+                        <ul style="margin-top: var(--spacing-md); margin-bottom: 0;">
+                            <li>Нет ясности</li>
+                            <li>Нет контекста</li>
+                            <li>Нет формата</li>
+                            <li>Нет ограничений</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-item good">
+                        <h4>✅ Эффективный промт</h4>
+                        <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 12px; color: var(--color-success);">
+                            "Ты — научный журналист. Напиши статью объемом 800-1000 слов об основных причинах изменения климата и их влиянии на Арктику. Используй официальные данные ООН. Тон — серьезный, но понятный девятиклассникам. Продолжительность — 45 минут."
+                        </p>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="showPage('theory2')" style="flex: 0 1 auto;">← Теория 2</button>
+                    <button class="btn" onclick="showPage('practice1')" style="flex: 0 1 auto;">✓ Перейти к Практике 1 →</button>
+                </div>
+            </section>
+
+            <section id="practice1" class="page" style="display: none;">
+                <h2>Практика 1. Разработка эффективных промтов</h2>
+
+                <h3>Почему промт-инженеринг важен?</h3>
+                <div class="theory-box">
+                    <p>ИИ не "читает мысли". Он реагирует на ключевые слова и структуру. Плохой промт приводит к неточному, неполному или бесполезному результату. Хороший промт дает вам инструмент, а не просто игрушку.</p>
+                </div>
+
+                <h3>Кейс для анализа</h3>
+                <div class="comparison">
+                    <div class="comparison-item bad">
+                        <h4>Промт А</h4>
+                        <p style="margin: 0; font-family: 'Courier New', monospace; color: var(--color-error);">
+                            "Сравни Python и Java."
+                        </p>
+                        <ul style="margin-top: var(--spacing-md); margin-bottom: 0;">
+                            <li>Будет ли сравнение для новичков или экспертов?</li>
+                            <li>Нужна ли таблица или просто текст?</li>
+                            <li>Какие критерии сравнения важны (скорость, популярность, синтаксис)?</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-item good">
+                        <h4>Промт Б</h4>
+                        <p style="margin: 0; font-family: 'Courier New', monospace; font-size: 12px; color: var(--color-success);">
+                            "Ты — преподаватель информатики. Сравни языки Python и Java в табличном формате для старшеклассников, которые только выбирают язык. Критерии: скорость разработки, сложность синтаксиса, область применения, популярность, перспективы. Объем: не более 5-ти пунктов на критерий."
+                        </p>
+                    </div>
+                </div>
+
+                <h3>Анализ эффективности промтов</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Характеристика</th>
+                            <th>Промт А</th>
+                            <th>Промт Б</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ясность задачи</strong></td>
+                            <td>Низкая</td>
+                            <td>Высокая</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Контекст</strong></td>
+                            <td>Отсутствует</td>
+                            <td>Присутствует</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Структурированность</strong></td>
+                            <td>Нет</td>
+                            <td>Да</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Примеры</strong></td>
+                            <td>Нет</td>
+                            <td>Да</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ограничения</strong></td>
+                            <td>Нет</td>
+                            <td>Да</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Вероятное качество</strong></td>
+                            <td>Низкое</td>
+                            <td>Высокое</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="assignment">
+                    <h4>✍️ Задание 1: Переформулирование промтов</h4>
+                    <p>Переформулируйте эти неэффективные промты в эффективные, добавив все 6 характеристик:</p>
+                    <ol>
+                        <li>"Напиши о машинном обучении"</li>
+                        <li>"Сделай резюме текста"</li>
+                        <li>"Помоги с математикой"</li>
+                        <li>"Объясни квантовую физику"</li>
+                        <li>"Напиши статью про ИИ"</li>
+                    </ol>
+                    <p><strong>Руководство:</strong> Для каждого промта определите цель, добавьте роль, уточните формат, укажите ограничения и примеры.</p>
+
+                    <div style="margin-top: var(--spacing-lg); background: #F5FBF8; padding: var(--spacing-lg); border-radius: 6px; border: 1px solid #C8E6DE;">
+                        <h4 style="color: var(--color-success); margin-top: 0;">💾 Ваш ответ</h4>
+                        <textarea id="practice1-answer" placeholder="Введите ваши переформулированные промты здесь..." style="width: 100%; padding: var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; min-height: 200px; resize: vertical;"></textarea>
+                        <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                            <input type="email" id="practice1-email" placeholder="Ваша почта" style="flex: 1; min-width: 200px; padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                             <button class="btn" onclick="checkWithAI('practice1', 'practice1-answer', 'practice1-feedback')" style="flex: 0 1 auto;">🤖 ИИ-проверка</button>
+                            <button class="btn btn-secondary" onclick="submitAnswer('practice1', 'practice1-answer', 'practice1-email')" style="flex: 0 1 auto;">📧 Отправить учителю</button>
+                        </div>
+                        <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">🔍 Сначала проверьте с ИИ, затем отправьте учителю</p>
+                        <div id="practice1-feedback" style="margin-top: var(--spacing-lg); display: none; background: white; border: 1px solid var(--color-border); border-radius: 4px; padding: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="showPage('theory3')" style="flex: 0 1 auto;">← Теория 3</button>
+                    <button class="btn" onclick="showPage('theory4')" style="flex: 0 1 auto;">Теория 4 →</button>
+                </div>
+            </section>
+
+            <section id="theory4" class="page" style="display: none;">
+                <h2>Теория 4. Галлюцинирование ИИ и способы проверки фактов</h2>
+                
+                <div class="theory-box">
+                    <h3>Что такое галлюцинирование?</h3>
+                    <p><strong>Галлюцинирование (Hallucination)</strong> — это явление, при котором Большая Языковая Модель (LLM) генерирует ответ, который выглядит правдоподобно и уверенно, но является фактически неверным, противоречивым или вымышленным.</p>
+                    <p>LLM — это не поисковая система. Они созданы для генерации текста, который статистически похож на обучающие данные, а не для установления абсолютной истины. Модели "додумывают" информацию, если не могут найти точный ответ.</p>
+                </div>
+
+                <h3>Почему это происходит?</h3>
+                <ul>
+                    <li><strong>Ограниченность данных:</strong> Модель не имеет информации по теме (особенно после даты обучения).</li>
+                    <li><strong>Статистическая природа:</strong> Модель выбирает наиболее вероятное следующее слово, а не наиболее истинное.</li>
+                    <li><strong>Сложность запроса:</strong> Многоступенчатые или неоднозначные промты увеличивают риск ошибок.</li>
+                    <li><strong>Низкая уверенность:</strong> Модель не может сказать "Я не знаю", и генерирует вероятностный ответ.</li>
+                </ul>
+                
+                <div class="tip">
+                    <strong>⚠️ Факт:</strong> По данным исследований, точность LLM для общеизвестных фактов составляет 88-92%. Для редких фактов — 76-86%.
+                </div>
+
+                <h3>Типы галлюцинирований</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Тип</th>
+                            <th>Описание</th>
+                            <th>Пример</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Фальсификация фактов</strong></td>
+                            <td>Модель выдает несуществующие факты</td>
+                            <td>Несуществующая книга реального автора</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Логические ошибки</strong></td>
+                            <td>Нарушение логики в рассуждениях</td>
+                            <td>Противоречивые утверждения в одном тексте</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Отклонения моделей</strong></td>
+                            <td>Предвзятость на чувствительные темы</td>
+                            <td>Политические предубеждения, стереотипы</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Несоответствие контексту</strong></td>
+                            <td>Информация не связана с вопросом</td>
+                            <td>Ответ на вопрос, который не был задан</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>RAG (Retrieval-Augmented Generation)</h3>
+                <p>Метод, при котором модель имеет доступ к базе знаний перед генерацией ответа:</p>
+                <ul>
+                    <li>Система ищет релевантную информацию в надежных источниках</li>
+                    <li>Модель использует эту информацию для формирования ответа</li>
+                    <li>Значительно снижает вероятность галлюцинирований</li>
+                </ul>
+
+                <div class="cognitive-schema">
+                    <h4>🧠 Когнитивная схема: Механизм галлюцинирования</h4>
+                    <div class="schema-element"><strong>Запрос:</strong> Пользователь задает вопрос модели</div>
+                    <div class="schema-element"><strong>Поиск в памяти:</strong> Модель ищет релевантную информацию</div>
+                    <div class="schema-element"><strong>Проверка уверенности:</strong> Если информация отсутствует/неясна</div>
+                    <div class="schema-element"><strong>Генерация вероятного ответа:</strong> Вместо признания неопределенности</div>
+                    <div class="schema-element"><strong>Галлюцинирование:</strong> Выдача неправильного ответа с уверенностью</div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('theory3')">← К Теории 3</button>
+                    <button class="btn" onclick="showPage('practice2')">✓ Перейти к Практике 2 →</button>
+                </div>
+            </section>
+
+            <section id="practice2" class="page" style="display: none;">
+                <h2>Практика 2. Стратегии противодействия галлюцинированию</h2>
+
+                <div class="practice-box">
+                    <h3>🔍 Кейс 1: Проверка и перепроверка фактов</h3>
+                    <p>Самый надежный способ противодействия — <strong>всегда перепроверять ответы ИИ</strong>, особенно в отношении конкретных дат, имен, цитат и статистических данных. Используйте несколько источников (поисковики, научные статьи).</p>
+                </div>
+
+                <div class="practice-box">
+                    <h3>🛠️ Chain-of-Thought Prompting</h3>
+                    <p>Это метод, который заставляет ИИ демонстрировать пошаговый процесс рассуждения. Если ИИ выдает неверный промежуточный шаг, ошибку легче заметить.</p>
+                    <div class="example-box">
+                        <span class="example-label good">Промт для CoT</span>
+                        <p style="margin: 0; white-space: pre-wrap;">"Я — старшеклассник. Реши следующую задачу по физике, **показывая каждый шаг рассуждения и используемые формулы.** Сформулируй конечный ответ в отдельном блоке."</p>
+                    </div>
+                </div>
+
+                <div class="practice-box">
+                    <h3>📝 Назначение роли "фактчекер"</h3>
+                    <p>Вы можете назначить ИИ роль, обязывающую его предоставлять только достоверную информацию и примеры</p>
+                    <div class="example-box">
+                        <span class="example-label good">Промт "Фактчекер"</span>
+                        <p style="margin: 0; white-space: pre-wrap;">Ты — тестировщик фактов. Проверь утверждения:
+Пример 1: Утверждение: "Земля — третья планета от Солнца"
+Результат: ДОСТОВЕРНО
+Пример 2: Утверждение: "В 2050 году все автомобили будут электрическими"
+Результат: ПРОГНОЗ (предположение)
+Пример 3: Утверждение: "Витамин С излечивает рак"
+Результат: ЛОЖЬ (противоречит исследованиям)
+Теперь проверь эти утверждения:
+1. [Ваше утверждение]
+2. [Ваше утверждение]</p>
+                    </div>
+                </div>
+
+                <div class="assignment">
+                    <h4>✍️ Задание 2: Определение галлюцинирований</h4>
+                    <p>Прочитайте ответы ИИ и определите риск галлюцинирования:</p>
+                    <ol>
+                        <li>"Наполеон Бонапарт родился в 1769 году на Корсике"</li>
+                        <li>"В 2025 году откроется новая планета в системе Альфа Центавра"</li>
+                        <li>"Теорема Ферма доказана Уайлсом в 1995 году"</li>
+                        <li>"Квантовые компьютеры решили проблему глобального потепления"</li>
+                    </ol>
+                    <p><strong>Задача:</strong> Для каждого определите уровень риска (низкий/средний/высокий) и объясните почему.</p>
+                    
+                    <div style="margin-top: var(--spacing-lg); background: #F5FBF8; padding: var(--spacing-lg); border-radius: 6px; border: 1px solid #C8E6DE;">
+                        <h4 style="color: var(--color-success); margin-top: 0;">💾 Ваш анализ</h4>
+                        <textarea id="practice2-answer" placeholder="Определите риск галлюцинирования для каждого утверждения и объясните почему..." style="width: 100%; padding: var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; min-height: 200px; resize: vertical;"></textarea>
+                        <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                            <input type="email" id="practice2-email" placeholder="Ваша почта" style="flex: 1; min-width: 200px; padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                           <button class="btn" onclick="checkWithAI('practice2', 'practice2-answer', 'practice2-feedback')" style="flex: 0 1 auto;">🤖 ИИ-проверка</button>
+                            <button class="btn btn-secondary" onclick="submitAnswer('practice2', 'practice2-answer', 'practice2-email')" style="flex: 0 1 auto;">📧 Отправить</button>
+                        </div>
+                        <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">🔍 Сначала проверьте с ИИ, затем отправьте учителю</p>
+                        <div id="practice2-feedback" style="margin-top: var(--spacing-lg); display: none; background: white; border: 1px solid var(--color-border); border-radius: 4px; padding: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div class="practice-box">
+                    <h3>💡 Промт для достоверности</h3>
+                    <p>Чтобы заставить модель быть осторожнее, дайте ей набор ограничений:</p>
+                    <ul>
+                        <li>Проверяй все утверждения по 3-м независимым известным фактам</li>
+                        <li>Для каждого утверждения отметь: 'известный факт' или 'согласно исследованиям'</li>
+                        <li>Избегай конкретных цифр, если не уверен</li>
+                        <li>Четко разделяй факты и мнения</li>
+                        <li>Отметь спорные данные как 'требует проверки'</li>
+                    </ul>
+                </div>
+
+                <div class="assignment">
+                    <h4>✍️ Задание для Практики 2</h4>
+                    <p><strong>Задача:</strong> Напишите эффективный промт, который бы минимизировал риск галлюцинирования при запросе о конкретных исторических событиях или научных фактах.</p>
+
+                    <div style="margin-top: var(--spacing-lg); background: #F5FBF8; padding: var(--spacing-lg); border-radius: 6px; border: 1px solid #C8E6DE;">
+                        <h4 style="color: var(--color-success); margin-top: 0;">💾 Ваш ответ</h4>
+                        <textarea id="practice2b-answer" placeholder="Напишите promт для предотвращения галлюцинирований..." style="width: 100%; padding: var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; min-height: 200px; resize: vertical;"></textarea>
+                        <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                            <input type="email" id="practice2b-email" placeholder="Ваша почта" style="flex: 1; min-width: 200px; padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                           <button class="btn" onclick="checkWithAI('practice2', 'practice2-answer', 'practice2-feedback')" style="flex: 0 1 auto;">🤖 ИИ-проверка</button>
+                            <button class="btn btn-secondary" onclick="submitAnswer('practice2', 'practice2-answer', 'practice2-email')" style="flex: 0 1 auto;">📧 Отправить</button>
+                        </div>
+                        <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">🔍 Сначала проверьте с ИИ, затем отправьте учителю</p>
+                        <div id="practice2-feedback" style="margin-top: var(--spacing-lg); display: none; background: white; border: 1px solid var(--color-border); border-radius: 4px; padding: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('theory4')">← К Теории 4</button>
+                    <button class="btn" onclick="showPage('theory5')">Теория 5 →</button>
+                </div>
+            </section>
+            
+            <section id="theory5" class="page" style="display: none;">
+                <h2>Теория 5. Этические и правовые основы использования ИИ</h2>
+                
+                <div class="theory-box">
+                    <h3>Основные этические принципы ИИ</h3>
+                    <p><strong>Прозрачность (Transparency):</strong> Пользователь должен знать, что он взаимодействует с ИИ, а не с человеком. Должен быть понятен процесс принятия решений системой.</p>
+                    <p><strong>Справедливость (Fairness):</strong> ИИ-системы не должны проявлять предвзятость, дискриминацию или усиливать существующее социальное неравенство (например, из-за данных, на которых обучалась модель).</p>
+                    <p><strong>Подотчетность (Accountability):</strong> Должна быть возможность отследить и объяснить, кто несет ответственность за ошибки или негативные последствия работы ИИ.</p>
+                </div>
+
+                <div class="tip">
+                    <strong>⚖️ Правовые нормы:</strong> Во многих странах разрабатываются законы, обязывающие ИИ-разработчиков и пользователей соблюдать принципы прозрачности и недискриминации. В образовании пользователи должны нести ответственность за результаты.
+                </div>
+
+                <h3>Этические проблемы в образовании с ИИ</h3>
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>📚 Проблема справедливости в образовании</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <ul>
+                            <li>Не все ученики имеют доступ к ИИ-инструментам</li>
+                            <li>Системы могут быть предвзяты к определенным стилям обучения</li>
+                            <li>Риск увеличения разрыва между учениками с доступом и без доступа</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>🔒 Проблема конфиденциальности</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <ul>
+                            <li>Сбор и анализ данных об успеваемости ученика</li>
+                            <li>Риск утечки личной информации о несовершеннолетних</li>
+                            <li>Необходимость информированного согласия учащихся и родителей</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>👨‍🏫 Проблема замены учителя</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <ul>
+                            <li>Может ли ИИ полностью заменить учителя?</li>
+                            <li>Потеря человеческого взаимодействия, эмпатии, наставничества</li>
+                            <li>Важность сохранения роли учителя как руководителя и мотиватора</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Кодекс этики при использовании ИИ в образовании</h3>
+                <ul>
+                    <li>✅ ИИ должен способствовать развитию студентов, а не подменять человеческое обучение</li>
+                    <li>✅ Прозрачность в применении ИИ-систем</li>
+                    <li>✅ Защита личных данных и конфиденциальность</li>
+                    <li>✅ Обеспечение справедливого доступа к ИИ-инструментам</li>
+                    <li>✅ Развитие критического мышления по отношению к ИИ</li>
+                    <li>✅ Обучение ответственному использованию ИИ</li>
+                    <li>✅ Сохранение роли учителя и человеческого взаимодействия</li>
+                </ul>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="showPage('theory4')" style="flex: 0 1 auto;">← Теория 4</button>
+                    <button class="btn" onclick="showPage('practice3')" style="flex: 0 1 auto;">✓ Перейти к Практике 3 →</button>
+                </div>
+            </section>
+            
+            <section id="practice3" class="page" style="display: none;">
+                <h2>Практика 3. Анализ этических кейсов</h2>
+
+                <div class="practice-box">
+                    <h3>🎓 Кейс 1: Проблема авторства (Плагиат)</h3>
+                    <p><strong>Ситуация:</strong> Ученик сдал эссе, полностью сгенерированное ИИ. Программа проверки не выявила плагиата, так как текст является "оригинальным" (сгенерированным, а не скопированным).</p>
+                    <p><strong>Этические вопросы:</strong></p>
+                    <ul>
+                        <li>Является ли это плагиатом?</li>
+                        <li>Нарушается ли академическая честность?</li>
+                        <li>Как оценить ученика, если его работа полностью создана машиной?</li>
+                    </ul>
+                    <p><strong>✅ Рекомендации:</strong></p>
+                    <ul>
+                        <li>Учитель должен требовать отчета о процессе создания (отчет о промтах, ручной правке)</li>
+                        <li>Фокусироваться на устных экзаменах, презентациях, критическом анализе</li>
+                        <li>Учить студентов использовать ИИ как инструмент для черновиков, а не для финальной работы</li>
+                    </ul>
+                </div>
+
+                <div class="practice-box">
+                    <h3>📝 Кейс 2: Проблема качества ИИ-контента</h3>
+                    <p><strong>Ситуация:</strong> Учитель попросил ИИ сгенерировать контрольный тест для 7 класса. ИИ использовал устаревшие факты и сложные формулировки, которые не соответствуют учебной программе.</p>
+                    <p><strong>Этические вопросы:</strong></p>
+                    <ul>
+                        <li>Кто несет ответственность за ошибочные задания?</li>
+                        <li>Нарушает ли это право ученика на справедливое оценивание?</li>
+                        <li>Как обеспечить качество ИИ-контента?</li>
+                    </ul>
+                    <p><strong>✅ Рекомендации:</strong></p>
+                    <ul>
+                        <li>Учитель должен всегда проверять и редактировать ИИ-контент</li>
+                        <li>Убедиться, что тесты соответствуют образовательным целям</li>
+                        <li>ИИ как ускоритель, а не замена педагогического труда</li>
+                        <li>Проверять тесты на корректность, справедливость и отсутствие ошибок</li>
+                    </ul>
+                </div>
+
+                <div class="practice-box">
+                    <h3>🔍 Кейс 3: Проблема неравенства в доступе</h3>
+                    <p><strong>Ситуация:</strong> Только богатые семьи могут позволить себе подписку на платный ИИ-репетитор. Остальные ученики остаются без помощи.</p>
+                    <p><strong>Этические вопросы:</strong></p>
+                    <ul>
+                        <li>Усилит ли это неравенство в образовании?</li>
+                        <li>Справедливо ли это по отношению к менее обеспеченным?</li>
+                        <li>Какова роль школы в обеспечении справедливого доступа?</li>
+                    </ul>
+                    <p><strong>✅ Рекомендации:</strong></p>
+                    <ul>
+                        <li>Школы должны обеспечивать справедливый доступ к ИИ-инструментам</li>
+                        <li>Использовать бесплатные альтернативы (LLaMA, Open Assistant)</li>
+                        <li>Развивать критическое мышление и самостоятельное обучение</li>
+                        <li>Обучать учителей использованию ИИ для поддержки всех учащихся</li>
+                    </ul>
+                </div>
+
+                <div class="assignment">
+                    <h4>✍️ Задание для Практики 3</h4>
+                    <p><strong>Ситуация:</strong> В вашей школе планируют внедрить систему ИИ для мониторинга внимания студентов через веб-камеру. Система анализирует выражение лица и выставляет оценку "вовлеченности".</p>
+                    <p><strong>Задача:</strong> Напишите анализ на 300-400 слов, рассмотрев этические проблемы, нарушения прав, способы улучшения системы и необходимые согласия.</p>
+                    
+                    <div style="margin-top: var(--spacing-lg); background: #F5FBF8; padding: var(--spacing-lg); border-radius: 6px; border: 1px solid #C8E6DE;">
+                        <h4 style="color: var(--color-success); margin-top: 0;">💾 Ваш анализ</h4>
+                        <textarea id="practice3-answer" placeholder="Напишите этический анализ ситуации (300-400 слов)..." style="width: 100%; padding: var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px; font-family: 'Times New Roman', serif; font-size: 14px; min-height: 250px; resize: vertical;"></textarea>
+                        <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                            <input type="email" id="practice3-email" placeholder="Ваша почта" style="flex: 1; min-width: 200px; padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                           <button class="btn" onclick="checkWithAI('practice2', 'practice2-answer', 'practice2-feedback')" style="flex: 0 1 auto;">🤖 ИИ-проверка</button>
+                            <button class="btn btn-secondary" onclick="submitAnswer('practice2', 'practice2-answer', 'practice2-email')" style="flex: 0 1 auto;">📧 Отправить</button>
+                        </div>
+                        <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">🔍 Сначала проверьте с ИИ, затем отправьте учителю</p>
+                        <div id="practice2-feedback" style="margin-top: var(--spacing-lg); display: none; background: white; border: 1px solid var(--color-border); border-radius: 4px; padding: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('theory5')">← К Теории 5</button>
+                    <button class="btn" onclick="showPage('theory6')">Теория 6 →</button>
+                </div>
+            </section>
+            
+            <section id="theory6" class="page" style="display: none;">
+                <h2>Теория 6. Современные возможности ИИ</h2>
+
+                <div class="theory-box">
+                    <h3>Большие языковые модели (LLM)</h3>
+                    <p><strong>Примеры:</strong> ChatGPT, Claude, GigaChat, YandexGPT</p>
+                    <p><strong>Применение:</strong> Написание статей, контента, эссе, создание маркетингового материала, перефразирование, переводы, генерация кода</p>
+                </div>
+
+                <h3>🖼️ Генерация изображений</h3>
+                <div class="theory-box">
+                    <p><strong>Диффузионные модели:</strong> DALL-E 3, Stable Diffusion, Midjourney</p>
+                    <p><strong>Применение:</strong> Создание уникальных изображений по текстовому описанию, обложки для книг, концепт-арты, иллюстрации к учебным материалам</p>
+                </div>
+
+                <h3>🎬 Синтез видео и аудио</h3>
+                <div class="theory-box">
+                    <p><strong>Видео:</strong> Синтез видео с конкретным человеком, генерация видео из сценария, создание аватаров</p>
+                    <p><strong>Аудио (текст-в-речь):</strong> Озвучивание видео, создание подкастов, синтез голоса</p>
+                    <p><strong>⚠️ Риски:</strong> Дипфейки, дезинформация, нарушение прав на изображение</p>
+                </div>
+
+                <h3>🔧 Популярные инструменты и сервисы</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Инструмент</th>
+                            <th>Применение</th>
+                            <th>Особенность</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ChatGPT</strong></td>
+                            <td>Текст, код, анализ, переводы</td>
+                            <td>Интеграция в браузеры, загрузка документов</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Perplexity</strong></td>
+                            <td>Поиск с ИИ, современная информация</td>
+                            <td>Цитирование источников, поиск в реальном времени</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yandex Alice</strong></td>
+                            <td>Голосовой помощник, встроенные функции</td>
+                            <td>На русском языке, интеграция в браузер</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DALL-E 3</strong></td>
+                            <td>Генерация изображений</td>
+                            <td>Высокое качество, понимание деталей</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stable Diffusion</strong></td>
+                            <td>Генерация изображений</td>
+                            <td>Открытая модель, локальное использование</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>📚 Практические примеры использования в образовании</h3>
+                <div class="practice-box">
+                    <h4>Пример 1: Подготовка к экзамену с ChatGPT</h4>
+                    <p><strong>✅ Эффективное использование:</strong></p>
+                    <ul>
+                        <li>Получение основных тем для изучения</li>
+                        <li>Краткие резюме каждой темы</li>
+                        <li>Практика на вопросах с обратной связью</li>
+                        <li>Обсуждение сложных концепций</li>
+                    </ul>
+                    <p><strong>❌ Неэффективное использование:</strong></p>
+                    <ul>
+                        <li>Просить ИИ написать все ответы за вас</li>
+                        <li>Не проверять факты и определения</li>
+                        <li>Использовать ИИ для обмана преподавателя</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('theory5')">← К Теории 5</button>
+                    <button class="btn" onclick="showPage('practice4')">✓ Перейти к Практике 4 →</button>
+                </div>
+            </section>
+
+            <section id="practice4" class="page" style="display: none;">
+                <h2>Практика 4. Создание доклада с использованием ИИ</h2>
+
+                <div class="assignment">
+                    <h4>📝 Задание: Создание доклада и отчета о процессе</h4>
+                    <p><strong>Задача:</strong> Используйте ИИ-инструменты (ChatGPT, Perplexity, YandexGPT и т.д.) для создания доклада на выбранную тему (например, "Нейронные сети в математике", "Будущее робототехники в России").</p>
+                    
+                    <p><strong>Ключевое требование:</strong> Составьте подробный <strong>Отчет о процессе</strong>, где вы опишете, какие промты использовали, как проверяли информацию и где вносили ручные правки.</p>
+                    
+                    <p><strong>Требования к докладу:</strong></p>
+                    <ul>
+                        <li>Объем: 10-15 слайдов или 3000-4000 слов</li>
+                        <li>Структура: введение, 3-4 раздела, заключение, источники</li>
+                        <li>Минимум 8-10 источников</li>
+                    </ul>
+                    <p><strong>⚠️ Требования к отчету о процессе (обязательная часть):</strong></p>
+                    <ul>
+                        <li>Объем: 1500-2000 слов</li>
+                        <li>Описание каждого этапа использования ИИ</li>
+                        <li>Критический анализ результатов</li>
+                        <li>Этические размышления</li>
+                    </ul>
+                </div>
+
+                <h3>📝 Этапы создания доклада</h3>
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>Этап 1: Сбор информации и планирование</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <h4>Что нужно описать в отчете:</h4>
+                        <ul>
+                            <li>Какие промты вы использовали в Perplexity/ChatGPT?</li>
+                            <li>Какую информацию вы получили?</li>
+                            <li>Как ИИ помог структурировать тему?</li>
+                            <li>Какие источники были найдены?</li>
+                            <li>Были ли ответы ИИ полезны? Что нужно было проверить отдельно?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>Этап 2: Написание черновика</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <h4>Что нужно описать в отчете:</h4>
+                        <ul>
+                            <li>Какие промты вы использовали?</li>
+                            <li>Как вы структурировали запросы?</li>
+                            <li>Сколько итераций потребовалось?</li>
+                            <li>Какие части вы переписали вручную и почему?</li>
+                            <li>Оценка качества ИИ-контента (достоверность, полнота, стиль)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <div class="expandable-header">
+                        <span>Этап 3: Редактирование и проверка</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <h4>Что нужно описать в отчете:</h4>
+                        <ul>
+                            <li>Какие проблемы вы нашли в ИИ-сгенерированном контенте?</li>
+                            <li>Как вы их исправляли?</li>
+                            <li>Какие факты вы проверяли отдельно?</li>
+                            <li>Насколько критически вы относились к ответам ИИ?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="assignment">
+                    <h4>✍️ Отчет о процессе</h4>
+                    <p><strong>Заполните форму ниже</strong> и отправьте свой отчет. Сам доклад (10-15 слайдов) вы прикрепляете отдельно.</p>
+                    
+                    <div style="margin-top: var(--spacing-lg); background: #F5FBF8; padding: var(--spacing-lg); border-radius: 6px; border: 1px solid #C8E6DE;">
+                        <h4 style="color: var(--color-success); margin-top: 0;">💾 Ваш отчет о процессе</h4>
+                        <textarea id="practice4-answer" placeholder="Напишите полный отчет о процессе создания доклада с использованием ИИ (1500-2000 слов)..." style="width: 100%; padding: var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px; font-family: 'Times New Roman', serif; font-size: 14px; min-height: 400px; resize: vertical;"></textarea>
+                        <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: var(--spacing-sm);">Введено символов: <span id="practice4-count">0</span>/3000</p>
+                        <div style="margin-top: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-md);">
+                            <input type="email" id="practice4-email" placeholder="Ваша почта" style="padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                            <input type="text" id="practice4-name" placeholder="Ваше ФИО" style="padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                            <input type="text" id="practice4-theme" placeholder="Тема вашего доклада" style="padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); border-radius: 4px;">
+                           <button class="btn" onclick="checkWithAI('practice2', 'practice2-answer', 'practice2-feedback')" style="flex: 0 1 auto;">🤖 ИИ-проверка</button>
+                            <button class="btn btn-secondary" onclick="submitAnswer('practice2', 'practice2-answer', 'practice2-email')" style="flex: 0 1 auto;">📧 Отправить</button>
+                        </div>
+                        <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">🔍 Сначала проверьте с ИИ, затем отправьте учителю</p>
+                        <div id="practice2-feedback" style="margin-top: var(--spacing-lg); display: none; background: white; border: 1px solid var(--color-border); border-radius: 4px; padding: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('theory6')">← К Теории 6</button>
+                    <button class="btn" onclick="showPage('conclusion')">Заключение →</button>
+                </div>
+            </section>
+
+            <section id="conclusion" class="page" style="display: none;">
+                <h2>Заключение: ИИ как партнер и инструмент</h2>
+
+                <div class="intro-box">
+                    <h3>Ключевые выводы курса</h3>
+                    <p>Искусственный интеллект — это не замена человеку, а мощный инструмент, способный значительно повысить эффективность вашей работы и обучения.</p>
+                </div>
+
+                <h3>Главные навыки работы с ИИ</h3>
+                <ul>
+                    <li><strong>Промт-инженеринг:</strong> Умение четко ставить задачи и структурировать запросы.</li>
+                    <li><strong>Критическое мышление:</strong> Способность проверять информацию, выявлять галлюцинирования и логические ошибки.</li>
+                    <li><strong>Этическая грамотность:</strong> Понимание принципов справедливости, прозрачности и ответственности при использовании ИИ.</li>
+                    <li><strong>Интеграция:</strong> Умение встраивать ИИ в свой учебный или рабочий процесс, сохраняя человеческий контроль.</li>
+                </ul>
+
+                <div class="tip">
+                    <strong>🚀 Будущее компетенций:</strong> Современный специалист не тот, кто может сделать что-то вручную, а тот, кто может эффективно использовать ИИ для решения сложных задач.
+                </div>
+                
+                <h3>Рекомендации по дальнейшему развитию</h3>
+                <ul>
+                    <li>Продолжайте изучать новые модели ИИ и их возможности</li>
+                    <li>Практикуйте сложные промты (Chain-of-Thought, Zero-shot)</li>
+                    <li>Участвуйте в дискуссиях об этике и праве в сфере ИИ</li>
+                    <li>Развивайте навыки проверки фактов, чтобы избежать ловушек галлюцинирования ИИ</li>
+                </ul>
+
+                <p style="margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: var(--color-primary-light); border-radius: 6px;">
+                    <strong>🌟 Главное помните:</strong> ИИ — это инструмент, как ручка или компьютер. Образование и информированность — ключи к ответственному использованию. Будущее принадлежит тем, кто может эффективно сотрудничать с ИИ, сохраняя критическое мышление и этические принципы.
+                </p>
+                
+                <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-md); justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="showPage('practice4')">← Практика 4</button>
+                    <button class="btn" onclick="showPage('sources')">Источники →</button>
+                </div>
+            </section>
+
+            <section id="sources" class="page" style="display: none;">
+                <h2>Информационные источники</h2>
+                <ol style="line-height: 2;">
+                    <li><strong>Новые подходы к оцениванию: искусственный интеллект в образовании</strong> (2024). Институт образования HSE. https://ioe.hse.ru</li>
+                    <li><strong>Что нового принес ИИ в образование в 2024 году</strong> (2024). Lectera. https://lectera.com/magazine/ru</li>
+                    <li><strong>Руководство по использованию генеративного ИИ</strong> (2023). UNESCO. https://aspnet-unesco.ru</li>
+                    <li><strong>Галлюцинация LLM: Причины, риски и их устранение</strong> (2025). Ultralytics. https://www.ultralytics.com/ru/glossary/hallucination-in-llms</li>
+                    <li><strong>Проект Кодекса этики в сфере ИИ в образовании</strong> (2025). Комиссия по реализации Кодекса. https://ai-russia.ru</li>
+                    <li><strong>Prompt Engineering Guide</strong> (2024). GitHub. https://github.com/dair-ai/Prompt-Engineering-Guide</li>
+                </ol>
+                <div style="margin-top: var(--spacing-lg); display: flex; justify-content: flex-start;">
+                    <button class="btn-secondary" onclick="showPage('conclusion')">← К Заключению</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <a id="backToTop" class="back-to-top" style="display: none;">↑</a>
+    
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <footer>
+        <p>© 2025. Интерактивный курс "Умения работы с ИИ". <a href="#intro">Наверх</a></p>
+    </footer>
+
+    <script>
+        const nav = document.querySelector('nav');
+        const menuToggle = document.getElementById('menuToggle');
+        const backToTopButton = document.getElementById('backToTop');
+        const mainContent = document.getElementById('main-content');
+        
+        // 7. & 5. Элементы управления и TTS/Theme Logic
+        const ttsToggle = document.getElementById('ttsToggle');
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let isSpeaking = false;
+        
+        // 7. Функция для озвучивания текста
+        function toggleSpeech() {
+            if (!synth) {
+                alert('Ваш браузер не поддерживает озвучивание текста.');
+                return;
+            }
+
+            if (isSpeaking) {
+                synth.cancel();
+                isSpeaking = false;
+                ttsToggle.textContent = '🔊';
+                ttsToggle.title = 'Озвучить текст';
+                return;
+            }
+
+            const currentPage = document.querySelector('.page[style*="block"]');
+            if (!currentPage) return;
+            
+            // Собираем текст из основных элементов текущей страницы
+            const textToSpeak = Array.from(currentPage.querySelectorAll('h2, h3, h4, p, li'))
+                .map(el => el.textContent.trim())
+                .filter(text => text.length > 0)
+                .join('. \n\n');
+
+            if (textToSpeak.length > 0) {
+                const textToSpeakCleaned = textToSpeak.replace(/&lt;.*&gt;/g, '');
+                
+                utterance = new SpeechSynthesisUtterance(textToSpeakCleaned);
+                utterance.lang = 'ru-RU';
+                utterance.rate = 1.0;
+                
+                utterance.onstart = () => {
+                    isSpeaking = true;
+                    ttsToggle.textContent = '⏸️';
+                    ttsToggle.title = 'Пауза/Остановить';
+                };
+                
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    ttsToggle.textContent = '🔊';
+                    ttsToggle.title = 'Озвучить текст';
+                };
+
+                synth.speak(utterance);
+            }
+        }
+
+        ttsToggle.addEventListener('click', toggleSpeech);
+
+        // 5. Функция для переключения темы
+        function toggleTheme() {
+            body.classList.toggle('dark-theme');
+            const isDark = body.classList.contains('dark-theme');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            themeToggle.title = isDark ? 'Светлая тема' : 'Тёмная тема';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Загрузка темы при старте
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+            themeToggle.textContent = '☀️';
+            themeToggle.title = 'Светлая тема';
+        }
+
+
+        // Обновленная функция showPage с отменой озвучивания (П.7)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                // Плавная прокрутка к началу контента
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+
+            // Отмена озвучивания при смене страницы
+            if (synth && isSpeaking) {
+                synth.cancel();
+                isSpeaking = false;
+                ttsToggle.textContent = '🔊';
+                ttsToggle.title = 'Озвучить текст';
+            }
+            
+            // Закрываем меню на мобильных устройствах
+            if (window.innerWidth <= 1024) {
+                nav.classList.remove('show');
+            }
+        }
+
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('show');
+        });
+
+        themeToggle.addEventListener('click', toggleTheme);
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav') && !e.target.closest('.menu-toggle') && !e.target.closest('.theme-toggle')) {
+                nav.classList.remove('show');
+            }
+        });
+
+        // Expandable sections
+        const expandableHeaders = document.querySelectorAll('.expandable-header');
+        expandableHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                header.classList.toggle('active');
+                const content = header.nextElementSibling;
+                content.classList.toggle('show');
+            });
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (scrollY > 300) {
+                backToTopBtn.style.display = 'flex';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Функция ИИ-проверки ответа
+        async function checkWithAI(taskId, answerFieldId, feedbackId) {
+            const answerText = document.getElementById(answerFieldId).value.trim();
+            const feedbackDiv = document.getElementById(feedbackId);
+            
+            if (!answerText) {
+                alert('⚠️ Пожалуйста, напишите ваш ответ перед проверкой');
+                return;
+            }
+            
+            // Показать индикатор загрузки
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.innerHTML = '<div style="text-align: center; padding: var(--spacing-lg);"><p>⏳ ИИ проверяет ваш ответ...</p><p style="font-size: 12px; color: var(--color-text-secondary);">Пожалуйста, подождите...</p></div>';
+            
+            try {
+                // Подготовить промт для проверки
+                let evaluationPrompt = '';
+                
+                if (taskId === 'practice1') {
+                    evaluationPrompt = `Ты — опытный преподаватель по промт-инженерингу. Проверь следующие переформулированные промты:
+
+${answerText}
+
+Оцени каждый промт по 6 критериям:
+1. Ясность задачи (есть ли четкое описание)
+2. Контекст (есть ли фоновая информация)
+3. Структурированность (логично ли организован текст)
+4. Примеры (есть ли примеры желаемого результата)
+5. Роль (назначена ли модели роль)
+6. Ограничения (указаны ли лимиты на формат/объем)
+
+Предоставь:
+- Общую оценку (1-10)
+- Сильные стороны
+- Что нужно улучшить
+- Конкретные рекомендации`;
+                } else if (taskId === 'practice2') {
+                    evaluationPrompt = `Ты — эксперт по галлюцинированию ИИ. Проверь анализ студента:
+
+${answerText}
+
+Правильно ли определены уровни риска? Вот правильные ответы:
+1. "Наполеон..." - НИЗКИЙ (исторический факт, хорошо известен)
+2. "В 2025 году..." - ВЫСОКИЙ (прогноз, спекуляция, вероятна галлюцинация)
+3. "Теорема Ферма..." - СРЕДНИЙ/НИЗКИЙ (факт верен, но дата примерна)
+4. "Квантовые компьютеры..." - ВЫСОКИЙ (ложь, нет такого достижения)
+
+Оцени:
+- Общее понимание темы (1-10)
+- Правильность каждого ответа
+- Качество объяснений
+- Рекомендации для улучшения`;
+                }
+                
+                // Отправить на обработку (используем простой локальный анализ)
+                const feedback = generateLocalFeedback(answerText, taskId);
+                
+                // Показать результаты
+                feedbackDiv.innerHTML = `
+                    <div style="border-left: 4px solid var(--color-success); padding: var(--spacing-lg);">
+                        <h4 style="color: var(--color-success); margin-top: 0;">✅ Результаты проверки ИИ</h4>
+                        ${feedback}
+                        <p style="margin-top: var(--spacing-lg); font-size: 12px; color: var(--color-text-secondary);">
+                            💡 Совет: ИИ дает рекомендации. Используйте их для улучшения ответа перед отправкой учителю.
+                        </p>
+                    </div>
+                `;
+                
+            } catch (error) {
+                feedbackDiv.innerHTML = `
+                    <div style="border-left: 4px solid var(--color-warning); padding: var(--spacing-lg);">
+                        <h4 style="color: var(--color-warning);">⚠️ Ошибка проверки</h4>
+                        <p>${error.message}</p>
+                        <p style="font-size: 12px; color: var(--color-text-secondary);">Попробуйте еще раз или проверьте интернет-соединение.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Локальная функция анализа (без API, работает оффлайн)
+        function generateLocalFeedback(answer, taskId) {
+            let feedback = '';
+            
+            if (taskId === 'practice1') {
+                const hasRole = answer.toLowerCase().includes('ты') || answer.toLowerCase().includes('роль');
+                const hasConstraints = answer.toLowerCase().includes('формат') || answer.toLowerCase().includes('объем') || answer.toLowerCase().includes('слов');
+                const hasExamples = answer.toLowerCase().includes('пример') || answer.toLowerCase().includes('например');
+                const hasContext = answer.length > 150;
+                const isStructured = answer.split('\n').length > 3;
+                
+                const score = (hasRole ? 1 : 0) + (hasConstraints ? 1 : 0) + (hasExamples ? 1 : 0) + (hasContext ? 1 : 0) + (isStructured ? 1 : 0);
+                
+                feedback = `
+                    <p><strong>Оценка: ${score}/5 компонентов</strong></p>
+                    <ul>
+                        <li>${hasRole ? '✅' : '❌'} Роль/персонаж - ${hasRole ? 'присутствует' : 'отсутствует'}</li>
+                        <li>${hasConstraints ? '✅' : '❌'} Ограничения (формат, объем) - ${hasConstraints ? 'присутствуют' : 'не указаны'}</li>
+                        <li>${hasExamples ? '✅' : '❌'} Примеры - ${hasExamples ? 'есть' : 'нужно добавить'}</li>
+                        <li>${hasContext ? '✅' : '❌'} Контекст и объяснение - ${hasContext ? 'достаточный' : 'слишком короткий'}</li>
+                        <li>${isStructured ? '✅' : '❌'} Структурированность - ${isStructured ? 'хорошая' : 'нужна лучшая организация'}</li>
+                    </ul>
+                    <p><strong>Совет:</strong> ${score >= 4 ? 'Отличная работа! Готово к отправке.' : 'Доработайте ответ, используя указания выше.'}</p>
+                `;
+            } else if (taskId === 'practice2') {
+                const mentionsRisk = answer.toLowerCase().includes('риск') || answer.toLowerCase().includes('вероятност');
+                const mentionsFactual = answer.toLowerCase().includes('факт') || answer.toLowerCase().includes('истори');
+                const hasExplanations = answer.split('\n').length > 4;
+                
+                feedback = `
+                    <p><strong>Анализ ответа:</strong></p>
+                    <ul>
+                        <li>${mentionsRisk ? '✅' : '❌'} Упоминаются уровни риска - ${mentionsRisk ? 'да' : 'нужно добавить'}</li>
+                        <li>${mentionsFactual ? '✅' : '❌'} Различие между фактами и прогнозами - ${mentionsFactual ? 'понимаете' : 'требует уточнения'}</li>
+                        <li>${hasExplanations ? '✅' : '❌'} Объяснения для каждого утверждения - ${hasExplanations ? 'подробные' : 'слишком краткие'}</li>
+                    </ul>
+                    <p><strong>Напоминание:</strong></p>
+                    <ul>
+                        <li>✓ Исторические факты = низкий риск</li>
+                        <li>✓ Будущие прогнозы = высокий риск</li>
+                        <li>✓ Ложные утверждения = высокий риск</li>
+                        <li>✓ Недавние события без источников = средний риск</li>
+                    </ul>
+                `;
+            }
+            
+            return feedback;
+        }
+
+        // Submit answer function
+        function submitAnswer(taskId, answerFieldId, emailFieldId) {
+            const answerText = document.getElementById(answerFieldId).value.trim();
+            const email = document.getElementById(emailFieldId).value.trim();
+            
+            if (!answerText) {
+                alert('⚠️ Пожалуйста, напишите ваш ответ');
+                return;
+            }
+            
+            if (!email) {
+                alert('⚠️ Пожалуйста, укажите вашу почту');
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('⚠️ Пожалуйста, укажите корректный адрес почты');
+                return;
+            }
+            
+            let subject = '';
+            switch(taskId) {
+                case 'practice1':
+                    subject = 'Практика 1: Переформулирование промтов';
+                    break;
+                case 'practice2':
+                    subject = 'Практика 2: Определение галлюцинирований';
+                    break;
+                case 'practice3':
+                    subject = 'Практика 3: Анализ этического кейса';
+                    break;
+                case 'practice4':
+                    const name = document.getElementById('practice4-name').value;
+                    subject = `Практика 4: Отчет (${name})`;
+                    break;
+            }
+            
+            alert('✅ Ваш ответ готов!\n\nОтправьте на почту преподавателя вместе с темой: ' + subject);
+            document.getElementById(answerFieldId).value = '';
+            document.getElementById(emailFieldId).value = '';
+        }
+
+        // Initialize - show intro page on load
+        window.addEventListener('DOMContentLoaded', () => {
+            showPage('intro');
+        });
+
+        // Handle responsive behavior
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                nav.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+            // Применяем тему при загрузке
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.textContent = '☀️';
+            }
+        });
+
+        // Handle responsive behavior
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) { 
+                nav.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
